@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendrier des tâches scolaires</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" aria-labelledby="calendar-title">
+    <header class="calendar-header">
+      <h1 id="calendar-title">Calendrier scolaire</h1>
+      <div class="calendar-controls">
+        <button id="previous-month" class="icon-button" type="button" aria-label="Mois précédent" title="Mois précédent">‹</button>
+        <p id="month-label" class="month-label" aria-live="polite"></p>
+        <button id="next-month" class="icon-button" type="button" aria-label="Mois suivant" title="Mois suivant">›</button>
+        <button id="today-button" class="today-button" type="button">Aujourd'hui</button>
+      </div>
+    </header>
+    <section class="calendar" aria-label="Calendrier mensuel">
+      <div class="weekday-row" aria-hidden="true">
+        <span>lun.</span>
+        <span>mar.</span>
+        <span>mer.</span>
+        <span>jeu.</span>
+        <span>ven.</span>
+        <span>sam.</span>
+        <span>dim.</span>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+  </main>
+  <dialog id="day-dialog" class="day-dialog" aria-labelledby="dialog-date">
+    <div class="dialog-shell">
+      <header class="dialog-header">
+        <h2 id="dialog-date"></h2>
+        <button id="close-dialog" class="close-button" type="button" aria-label="Fermer">×</button>
+      </header>
+      <div class="dialog-content">
+        <section aria-labelledby="task-list-title">
+          <h3 id="task-list-title">Tâches du jour</h3>
+          <div id="task-list" class="task-list"></div>
+        </section>
+        <section class="add-section" aria-labelledby="add-task-title">
+          <h3 id="add-task-title">Ajouter une tâche</h3>
+          <form id="add-task-form" novalidate>
+            <div class="field">
+              <label for="task-title">Titre</label>
+              <input id="task-title" name="title" type="text" maxlength="80" required>
+              <p id="title-error" class="field-error" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="task-subject">Matière <span>(facultatif)</span></label>
+              <input id="task-subject" name="subject" type="text" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="task-type">Type</label>
+              <select id="task-type" name="type">
+                <option value="devoir">Devoir</option>
+                <option value="examen">Examen</option>
+                <option value="expose">Exposé</option>
+                <option value="lecture">Lecture</option>
+              </select>
+            </div>
+            <button class="primary-button" type="submit">Ajouter</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span>Tâche supprimée —</span>
+    <button id="undo-delete" type="button">Annuler</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

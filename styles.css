@@ -1,0 +1,481 @@
+:root {
+  --page-background: #0b0b0d;
+  --surface: #16161a;
+  --surface-raised: #1d1d23;
+  --border: #2a2a31;
+  --text: #ececf1;
+  --text-secondary: #9a9aa6;
+  --accent: #7c9cff;
+  --danger: #ff6b6b;
+  --expose: #ffc857;
+  --lecture: #5fd39a;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --today: rgba(124, 156, 255, 0.12);
+  --other-month: rgba(154, 154, 166, 0.55);
+  --white-spot: #ffffff;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-width: 360px;
+  min-height: 100%;
+  background: var(--page-background);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.app {
+  width: min(1440px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 24px 0;
+}
+.calendar-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.calendar-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.month-label {
+  min-width: 190px;
+  margin: 0;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-transform: lowercase;
+}
+.icon-button,
+.today-button,
+.close-button,
+.task-action,
+.undo-toast button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+}
+.icon-button,
+.close-button {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.today-button {
+  min-height: 40px;
+  padding: 0 12px;
+}
+.icon-button:hover,
+.today-button:hover,
+.close-button:hover,
+.task-action:hover,
+.undo-toast button:hover {
+  background: var(--surface-raised);
+}
+.calendar {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.weekday-row,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.weekday-row {
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  text-align: center;
+}
+.weekday-row span {
+  padding: 10px 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.calendar-grid {
+  grid-template-rows: repeat(6, minmax(112px, 1fr));
+}
+.day-button {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  padding: 8px;
+  overflow: hidden;
+  border: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  vertical-align: top;
+}
+.day-button:nth-child(7n) {
+  border-right: 0;
+}
+.day-button:nth-last-child(-n + 7) {
+  border-bottom: 0;
+}
+.day-button:hover {
+  background: var(--surface-raised);
+}
+.day-button.other-month {
+  color: var(--other-month);
+  background: var(--page-background);
+}
+.day-button.today {
+  background: var(--today);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.day-number {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 5px;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.day-button.today .day-number {
+  background: var(--accent);
+  color: var(--page-background);
+}
+.day-tasks {
+  display: grid;
+  gap: 4px;
+}
+.day-task {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+.day-task.done {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+.task-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.task-dot.devoir {
+  background: var(--accent);
+}
+.task-dot.examen {
+  background: var(--danger);
+}
+.task-dot.expose {
+  background: var(--expose);
+}
+.task-dot.lecture {
+  background: var(--lecture);
+}
+.task-title-mini {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.more-tasks {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+.day-dialog {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 20px 60px var(--shadow);
+}
+.day-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+}
+.dialog-shell {
+  max-height: calc(100vh - 34px);
+  overflow-y: auto;
+}
+.dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.dialog-header h2,
+.dialog-content h3 {
+  margin: 0;
+}
+.dialog-header h2 {
+  font-size: 1.1rem;
+}
+.dialog-content h3 {
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+.dialog-content {
+  display: grid;
+  gap: 24px;
+  padding: 20px;
+}
+.task-list {
+  display: grid;
+  gap: 8px;
+}
+.empty-state {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+.task-item,
+.edit-task-form {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-raised);
+}
+.task-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  padding: 10px;
+}
+.task-item.done .task-name {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+.task-check {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+.task-details {
+  min-width: 0;
+}
+.task-name {
+  display: block;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.task-meta {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+.task-action {
+  min-height: 34px;
+  padding: 0 8px;
+  font-size: 0.82rem;
+}
+.edit-task-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+.edit-task-form .edit-title,
+.edit-task-form .edit-actions {
+  grid-column: 1 / -1;
+}
+.edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.add-section {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+#add-task-form {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.field label span {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.field input,
+.field select,
+.edit-task-form input,
+.edit-task-form select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--page-background);
+  color: var(--text);
+}
+.field input,
+.edit-task-form input,
+.edit-task-form select {
+  padding: 8px 10px;
+}
+.field select {
+  padding: 8px;
+}
+.field-error {
+  min-height: 1.1em;
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.82rem;
+}
+.primary-button {
+  min-height: 42px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--page-background);
+  font-weight: 800;
+}
+.undo-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  box-shadow: 0 12px 40px var(--shadow);
+}
+.undo-toast[hidden] {
+  display: none;
+}
+.undo-toast button {
+  min-height: 36px;
+  padding: 0 10px;
+  color: var(--accent);
+  font-weight: 800;
+}
+@media (max-width: 640px) {
+  .app {
+    width: calc(100% - 16px);
+    padding: 12px 0;
+  }
+  .calendar-header {
+    grid-template-columns: 1fr;
+  }
+  .calendar-header h1 {
+    text-align: center;
+  }
+  .calendar-controls {
+    justify-content: center;
+  }
+  .month-label {
+    min-width: 150px;
+  }
+  .today-button {
+    padding: 0 8px;
+  }
+  .calendar-grid {
+    grid-template-rows: repeat(6, minmax(72px, 1fr));
+  }
+  .weekday-row span {
+    padding: 8px 2px;
+  }
+  .day-button {
+    min-height: 72px;
+    padding: 5px;
+  }
+  .day-number {
+    width: 24px;
+    height: 24px;
+  }
+  .day-task {
+    display: block;
+  }
+  .task-title-mini,
+  .more-tasks {
+    display: none;
+  }
+  .task-dot {
+    width: 7px;
+    height: 7px;
+  }
+  .day-dialog {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .dialog-shell {
+    height: 100%;
+    max-height: none;
+  }
+  .task-item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .task-actions {
+    grid-column: 2;
+  }
+  .edit-task-form,
+  #add-task-form {
+    grid-template-columns: 1fr;
+  }
+  .edit-task-form .edit-title,
+  .edit-task-form .edit-actions {
+    grid-column: auto;
+  }
+}
